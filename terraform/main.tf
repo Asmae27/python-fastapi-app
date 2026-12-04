@@ -13,7 +13,7 @@ terraform {
 }
 
 provider "kubernetes" {
-  insecure    = true
+  insecure = true
 }
 
 variable "namespace_name" {
