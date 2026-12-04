@@ -3,6 +3,12 @@ __pycache__/
 *.py[cod]
 *$py.class
 
+kubeconfig-ci.yaml
+*.tfstate
+*.tfstate.*
+tfplan
+.terraform/
+
 # C extensions
 *.so
 
