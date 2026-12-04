@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+.env
+.env.*
+kubeconfig-ci.yaml
+.git/
+.github/
+captures/
+htmlcov/
