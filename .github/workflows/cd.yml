@@ -53,6 +53,8 @@ jobs:
 
     env:
       TF_VAR_namespace_name: ${{ vars.OPENSHIFT_NAMESPACE }}
+      KUBE_NAMESPACE: ${{ vars.OPENSHIFT_NAMESPACE }}
+      KUBE_CONFIG_PATH: ${{ runner.temp }}/kubeconfig
 
     steps:
       - name: Récupérer le code
@@ -63,14 +65,14 @@ jobs:
         with:
           terraform_version: "1.9.0"
 
-      - name: Initialiser Terraform
-        run: terraform init
-
       - name: Configurer le kubeconfig
         run: |
-          mkdir -p ~/.kube
-          echo "${{ secrets.KUBECONFIG_CONTENT }}" > ~/.kube/config
-          chmod 600 ~/.kube/config
+          mkdir -p "$(dirname "$KUBE_CONFIG_PATH")"
+          echo "${{ secrets.KUBECONFIG_CONTENT }}" > "$KUBE_CONFIG_PATH"
+          chmod 600 "$KUBE_CONFIG_PATH"
+
+      - name: Initialiser Terraform
+        run: terraform init -input=false
 
       - name: Vérifier le formatage et la syntaxe
         run: |
