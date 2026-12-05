@@ -54,7 +54,7 @@ jobs:
     env:
       TF_VAR_namespace_name: ${{ vars.OPENSHIFT_NAMESPACE }}
       KUBE_NAMESPACE: ${{ vars.OPENSHIFT_NAMESPACE }}
-      KUBE_CONFIG_PATH: ${{ runner.temp }}/kubeconfig
+      KUBE_CONFIG_PATH: /tmp/kubeconfig
 
     steps:
       - name: Récupérer le code
