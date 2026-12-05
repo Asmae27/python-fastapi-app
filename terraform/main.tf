@@ -7,11 +7,13 @@ terraform {
       version = "~> 2.33"
     }
   }
+  backend "kubernetes" {
+    secret_suffix = "fastapi-state"
+  }
 }
 
 provider "kubernetes" {
-  config_path = "~/.kube/config"
-  insecure    = true
+  insecure = true
 }
 
 variable "namespace_name" {
